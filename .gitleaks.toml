@@ -1,0 +1,10 @@
+# Configuración de gitleaks: reglas por defecto + falsos positivos revisados.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Valor ficticio de ejemplo en el commit inicial del README (ya reemplazado por un valor generado)"
+condition = "AND"
+paths = ['''^README\.md$''']
+regexTarget = "line"
+regexes = ['''--from-literal=API_KEY=s3cr3t''']

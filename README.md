@@ -168,7 +168,7 @@ El Secret de prod no se versiona: se crea fuera del chart y el chart lo referenc
 # Primero intente instalar SIN el secret: debe fallar. Diagnostique con kubectl describe pod.
 make install ENV=prod VERSION=1.0.0
 
-kubectl -n demo-prod create secret generic demo-api-prod-credentials --from-literal=API_KEY=s3cr3t
+kubectl -n demo-prod create secret generic demo-api-prod-credentials --from-literal=API_KEY="$(openssl rand -hex 16)"
 make install ENV=prod VERSION=1.0.0
 kubectl -n demo-prod get pods -o wide   # ¿en qué nodos quedaron? (anti-affinity)
 kubectl -n demo-prod get hpa,pdb
@@ -178,7 +178,7 @@ make test ENV=prod
 - El HPA muestra `cpu: <unknown>`. ¿Por qué? (pista: metrics-server). **Reto:** instálelo con Helm.
 - Intente `kubectl drain helm-lab-worker --ignore-daemonsets`. ¿Qué hace el PDB?
 
-> **Secretos y Git:** los valores `changeme`, `dev-api-key` y `s3cr3t` de este repo son de ejemplo. Si necesita valores reales, póngalos en un override local como `environments/values-dev.local.yaml` (ignorado por `.gitignore`) y páselo como un segundo `-f`.
+> **Secretos y Git:** los valores `changeme` y `dev-api-key` de este repo son de ejemplo. Si necesita valores reales, póngalos en un override local como `environments/values-dev.local.yaml` (ignorado por `.gitignore`) y páselo como un segundo `-f`.
 
 ## Fase 5: gestión de fallos
 
