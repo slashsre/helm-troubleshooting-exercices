@@ -1,0 +1,28 @@
+# Se ejecuta con: helm test <release>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "demo-api.fullname" . }}-test
+  labels:
+    {{- include "demo-api.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  securityContext:
+    {{- toYaml .Values.podSecurityContext | nindent 4 }}
+  containers:
+    - name: smoke-test
+      image: busybox:1.36
+      securityContext:
+        {{- toYaml .Values.securityContext | nindent 8 }}
+      command: ["sh", "-c"]
+      args:
+        - |
+          set -e
+          URL=http://{{ include "demo-api.fullname" . }}:{{ .Values.service.port }}
+          echo "GET $URL/healthz";    wget -qO- $URL/healthz
+          echo "GET $URL/version";    wget -qO- $URL/version | grep -q '"version":"{{ include "demo-api.imageTag" . }}"'
+          echo "GET $URL/api/config"; wget -qO- $URL/api/config | grep -q '"apiKeyPresent":true'
+          echo "Smoke test OK"

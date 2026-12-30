@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "demo-api.fullname" . }}
+  labels:
+    {{- include "demo-api.labels" . | nindent 4 }}
+data:
+  APP_ENV: {{ .Values.config.environment | quote }}
+  APP_GREETING: {{ .Values.config.greeting | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  STARTUP_DELAY_SECONDS: {{ .Values.config.startupDelaySeconds | quote }}
+  APP_VERSION: {{ include "demo-api.imageTag" . | quote }}

@@ -1,0 +1,14 @@
+# Entorno dev: 1 réplica, logs en debug, expuesto en localhost:8080 vía NodePort.
+replicaCount: 1
+
+config:
+  environment: dev
+  greeting: "Hola desde DEV"
+  logLevel: debug
+
+secret:
+  apiKey: "dev-api-key"
+
+service:
+  type: NodePort
+  nodePort: 30080

@@ -1,0 +1,53 @@
+# ---------- Datos sensibles ----------
+# Variables de entorno y credenciales locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+*-credentials.yaml
+secrets/
+*.secret.yaml
+*.secrets.yaml
+*.dec.yaml
+
+# Overrides locales de values (pueden contener claves reales).
+# Úselos así: helm ... -f environments/values-dev.yaml -f environments/values-dev.local.yaml
+*.local.yaml
+values-*.private.yaml
+
+# Kubeconfigs exportados
+kubeconfig
+*.kubeconfig
+.kube/
+
+# ---------- Artefactos de Helm ----------
+dist/
+*.tgz
+# Dependencias descargadas con `helm dependency update` (Chart.lock sí se versiona)
+charts/*/charts/
+# Salidas de helm template usadas para diff
+rendered/
+*.rendered.yaml
+
+# ---------- Go ----------
+app/demo-api
+*.exe
+*.test
+*.out
+vendor/
+
+# ---------- Editor / SO ----------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------- Claude Code (ajustes locales) ----------
+.claude/settings.local.json

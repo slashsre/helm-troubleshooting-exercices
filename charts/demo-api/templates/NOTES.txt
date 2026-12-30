@@ -1,0 +1,15 @@
+demo-api {{ include "demo-api.imageTag" . }} desplegado como release "{{ .Release.Name }}" (revisión {{ .Release.Revision }}) en el namespace "{{ .Release.Namespace }}".
+
+{{- if eq .Values.service.type "NodePort" }}
+
+Acceso (kind mapea el NodePort {{ .Values.service.nodePort }} a localhost):
+  curl http://localhost:8080/version
+{{- else }}
+
+Acceso vía port-forward:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "demo-api.fullname" . }} 8081:{{ .Values.service.port }}
+  curl http://localhost:8081/version
+{{- end }}
+
+Prueba de humo:
+  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

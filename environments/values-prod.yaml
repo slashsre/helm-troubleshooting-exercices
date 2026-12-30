@@ -1,0 +1,38 @@
+# Entorno prod: alta disponibilidad, HPA, PDB y Secret gestionado fuera del chart.
+config:
+  environment: prod
+  greeting: "Hola desde PROD"
+  logLevel: warn
+  startupDelaySeconds: 5
+
+# El Secret NO vive en Git: se crea antes del install (ver README, fase 4).
+secret:
+  existingSecret: demo-api-prod-credentials
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 48Mi
+  limits:
+    memory: 96Mi
+
+# Reparte las réplicas entre nodos distintos cuando sea posible
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: demo-api

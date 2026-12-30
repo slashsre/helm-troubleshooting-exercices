@@ -1,0 +1,11 @@
+apiVersion: v2
+name: demo-api
+description: API de prueba para practicar la construcción y gestión de Helm charts
+type: application
+# Versión del CHART (súbela en cada cambio del chart, SemVer)
+version: 0.1.0
+# Versión de la APLICACIÓN (tag de imagen por defecto)
+appVersion: "1.0.0"
+keywords: [demo, api, helm-lab]
+maintainers:
+  - name: sre-team
